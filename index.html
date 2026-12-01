@@ -459,6 +459,33 @@ main#view>.card{margin-bottom:16px}
 .pbar{height:5px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden;margin:6px 0 8px}.pbar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .6s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#1fb871,#5cf0a4)}
 .noanim,.noanim *{animation:none!important}
 @media(max-width:520px){.sect .glyph{min-width:46px;width:46px;font-size:20px}.stat b{font-size:20px}}
+
+/* ===== v5: seção "Qual fórmula?" ===== */
+mark.clue{transition:background .4s,border-color .4s;background:rgba(255,209,102,.22);color:inherit;border-bottom:2px solid #ffd166;border-radius:2px;padding:0}
+.enun{background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:12px 14px;margin:6px 0 12px;font-size:16px;line-height:1.5}
+.qtt{margin:8px 0 12px}
+.fml{font:600 14px var(--mono);color:var(--hi);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:6px 10px;display:inline-block;margin:6px 0}
+.fml.sm{font-size:11px;padding:2px 7px;margin:0 0 0 8px;color:var(--muted)}.fml.big{display:block;font-size:17px;padding:12px 14px;text-shadow:var(--glowtxt);margin:10px 0 4px;overflow-x:auto}
+.gl{margin:6px 0 10px;padding-left:20px}.gl li{margin:5px 0;line-height:1.45}
+.rec h3,.card h3{font:700 11px var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:18px 0 6px}
+.callout{background:var(--surf);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:4px;padding:10px 14px;margin:10px 0;line-height:1.5}.callout.warn{border-left-color:#ffd166}
+.sol{background:var(--surf);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font:500 14px/1.7 var(--mono)}.sol .concl{margin-top:8px;font:600 14px var(--sans,inherit);color:#5cf0a4}
+.rvb{background:var(--surf);border:1px solid var(--edge);border-radius:6px;padding:12px 16px;margin:10px 0;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}.rvb ul{margin:8px 0;padding-left:20px}
+.mrow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mrow .glyph{flex:none;min-width:40px;width:40px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.crumbs span{font:500 11px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.tq{margin:10px 0 14px;font-size:clamp(20px,4.6vw,26px);line-height:1.25}
+.topts{display:grid;gap:10px;margin-bottom:14px}
+.topt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--glass);border:1px solid var(--edge);border-radius:6px;padding:14px 16px;color:var(--ink);font:600 15px var(--sans,inherit);cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:transform .2s,box-shadow .25s,border-color .25s}
+.topt i{font-style:normal;font-size:24px;color:var(--acc);transition:transform .2s}.topt:hover{transform:translateX(4px);border-color:var(--acc);box-shadow:0 0 22px var(--acc-soft)}.topt:hover i{transform:translateX(4px)}
+.gt{cursor:pointer;transition:transform .2s}.gt:hover{transform:translateY(-2px)}.gtn{font-weight:700;font-size:16px}.mn{margin:6px 0 0}
+.tipg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.tipg4>div{background:var(--surf);border:1px solid var(--edge);border-radius:6px;padding:12px;text-align:center}.tipg4 b{display:block;font:800 22px var(--display);color:var(--hi);text-shadow:var(--glowtxt)}.tipg4 span{display:block;font-size:12px;color:var(--muted);margin:2px 0 6px}.tipg4 em{font:700 20px var(--display);font-style:normal;color:var(--acc)}
+.promo{cursor:pointer;border-left:4px solid #ffd166}.promo .trw{gap:14px}.promo .glyph{min-width:52px;width:52px;font-size:22px}
+
+.qc:not(.rev) mark.clue{background:none;border-bottom-color:transparent}
+.rec h2,.tq,.gtn{text-transform:none;letter-spacing:.01em}.rec h2{font-size:20px}
+
+.card .tq,.card.rec h2,.card .gtn,.card.rec .lhead h2{text-transform:none!important;letter-spacing:.01em!important}.card.rec .lhead h2{font-size:20px}.card .tq{font-size:clamp(20px,4.6vw,26px);text-shadow:none}
 </style>
 </head>
 <body>
@@ -791,6 +818,284 @@ T11:{an:"<b>Proporção</b>: p̂ ± z·√(p̂q̂/n), com q̂ = 1 − p̂. Só v
 T12:{an:"Pense num <b>tribunal</b>. H0 = “inocente” (nada de diferente). Só condenamos (rejeitamos H0) se a evidência for forte.<br><b>Regra de ouro:</b> a igualdade (=, ≤, ≥) vai <b>sempre em H0</b>. “No máximo 2%” → H0: p ≤ 0,02; Ha: p &gt; 0,02.<br>O <b>valor p</b> é a chance de ver algo tão extremo se H0 fosse verdade. <b>p ≤ α → rejeita H0.</b> Bilateral: p = 2 × a cauda.<br>Não rejeitar ≠ provar H0. <b>Erro tipo I</b> = condenar inocente (α). <b>Erro tipo II</b> = soltar culpado (β).",k:"Passos: 1) H0 e Ha 2) estatística (z, t ou χ²) 3) valor p ou valor crítico 4) decisão 5) uma frase em português."}
 };
 
+/* ===== "QUAL FÓRMULA?" — ferramentas, gatilhos, situações e problemas guiados ===== */
+var FAM={n:['📏','Quantas pessoas (tamanho n)'],am:['🎲','Sorteio, chance e peso'],ic:['↔','Intervalo de confiança'],th:['⚖','Teste de hipótese']};
+var FT={
+pi:{n:'Chance de entrar na amostra (AAS)',s:'π = n/N',fam:'am',lab:'cong',
+ f:'π = n / N',
+ q:['“probabilidade de inclusão”, “chance de ser sorteado”','AAS ou um único estágio, sem grupos'],
+ st:['Ache N (população) e n (amostra)','Divida: π = n/N'],
+ p:'Na sistemática a chance de cada um também é n/N, mas ela NÃO é AAS (só existem k amostras possíveis).',
+ m:'Rifa de magrinhos: n bilhetes sorteados entre N magrinhos → n/N.',
+ look:['cong','est','aasB']},
+est:{n:'Estratificada: n por grupo e média geral',s:'Wₕ, nₕ, ȳₛₜ',fam:'am',lab:'estr',
+ f:'Wₕ = Nₕ/N · nₕ = n·Wₕ · ȳₛₜ = Σ Wₕ·ȳₕ',
+ q:['dividiu em faixas/regiões/séries e sorteou dentro de TODAS','“alocação proporcional”, “média geral dos estratos”'],
+ st:['Calcule Wₕ = Nₕ/N de cada grupo','nₕ = n·Wₕ (arredonde)','Média geral = soma de Wₕ·ȳₕ (média PONDERADA)'],
+ p:'Nunca faça a média simples das médias dos grupos: pese pelo tamanho de cada grupo.',
+ m:'Estrato é fatia de bolo: fatia maior, peso maior. Os magrões são maioria? Então pesam mais.',
+ look:['cong','pi','deff']},
+cong:{n:'Conglomerados: chance e peso',s:'π = (m/M)(mᵢ/Mᵢ), w = 1/π',fam:'am',lab:'cong',
+ f:'π = (m/M)·(mᵢ/Mᵢ) · w = 1/π · Σw = N',
+ q:['sorteou escolas/blocos/turmas e depois sorteou dentro','“peso amostral”, “quantos elementos este representa”','“confira se a soma dos pesos dá N”'],
+ st:['π₁ = m/M (sorteio dos grupos)','π₂ = mᵢ/Mᵢ (sorteio dentro; se pegou todos, π₂ = 1)','π = π₁·π₂ e w = 1/π','Confira: n·w = N'],
+ p:'Em UM estágio (pegou todos do grupo) π = m/M. Dois estágios: multiplique os dois sorteios.',
+ m:'Turma sorteada × magrinho sorteado dentro dela. Peso = quantos magrinhos ele representa.',
+ look:['pi','deff','est']},
+deff:{n:'Efeito do plano (deff) e n efetivo',s:'deff = 1+(M̄−1)ρ',fam:'am',lab:'cong',
+ f:'deff = 1 + (M̄ − 1)·ρ · n efetivo = n / deff',
+ q:['“efeito do plano”, “correlação intraclasse ρ”','“tamanho efetivo da amostra”','“quantos precisaria para igualar uma AAS”'],
+ st:['M̄ = N/M (tamanho médio do grupo)','deff = 1 + (M̄ − 1)ρ','n efetivo = n/deff (arredonda p/ BAIXO)','Para igualar AAS: n·deff'],
+ p:'deff > 1 quer dizer que perdeu precisão. n efetivo arredonda para baixo; n necessário para cima.',
+ m:'Magrinhos da mesma turma são parecidos (a magrinhagem se repete): a amostra “vale menos”.',
+ look:['cong','nm','np']},
+np:{n:'Tamanho da amostra: proporção',s:'n₀ = z²p̂q̂/E²',fam:'n',lab:'aas',
+ f:'n₀ = z² · p̂ · q̂ / E²   (p̂ = 0,5 se não souber)',
+ q:['“quantas pessoas pesquisar / entrevistar”','alvo é uma PORCENTAGEM (eleitores, aprovação)','“sem estimativa prévia” → p̂ = 0,5'],
+ st:['Ache z da confiança (95% → 1,96)','E em decimal (3 pp = 0,03)','n₀ = z²·0,25/E²','Arredonde SEMPRE para cima'],
+ p:'Se n₀/N ≥ 5%, corrija: n = n₀/(1+(n₀−1)/N). Metade da margem = 4× o n.',
+ m:'Perguntou “quantos magrinhos?” sobre porcentagem → zê ao quadrado vezes 0,25, dividido pelo erro ao quadrado.',
+ look:['nm','icp','aasB']},
+nm:{n:'Tamanho da amostra: média',s:'n = (zσ/E)²',fam:'n',lab:'aas',
+ f:'n = (z·σ / E)²',
+ q:['“quantas pessoas” e o alvo é uma MÉDIA (tempo, renda, peso)','a questão dá σ (ou um desvio padrão de estudo anterior)'],
+ st:['z da confiança','Divida: z·σ/E','Eleve ao quadrado','Arredonde para cima'],
+ p:'Aqui existe σ na conta; na proporção quem entra é p̂q̂ (ou 0,25).',
+ m:'Média tem σ; porcentagem tem 0,25. Tem σ no enunciado? É a fórmula da média.',
+ look:['np','icmz','icmt']},
+icp:{n:'IC da proporção e margem de erro',s:'p̂ ± z√(p̂q̂/n)',fam:'ic',lab:'icp',
+ f:'p̂ ± z · √(p̂·q̂ / n)   (E = z·√(p̂q̂/n))',
+ q:['“x de n responderam…”, “porcentagem”, “IC para a proporção”','“margem de erro” de uma pesquisa com n dado'],
+ st:['p̂ = sucessos/n e q̂ = 1 − p̂','Condição: n·p̂ > 5 e n·q̂ > 5','E = z·√(p̂q̂/n)','Intervalo: p̂ − E até p̂ + E'],
+ p:'Nada de t aqui: proporção é sempre z. Se a questão dá N pequeno e AAS sem reposição, veja “AAS com N finito”.',
+ m:'Porcentagem = pê-z. Sempre.',
+ look:['thp','nm','aasB']},
+icmz:{n:'IC da média com σ conhecido (z)',s:'x̄ ± zσ/√n',fam:'ic',lab:'icm',
+ f:'x̄ ± z · σ/√n',
+ q:['o enunciado ENTREGA σ como valor populacional/conhecido','“o desvio padrão populacional é…”'],
+ st:['z da confiança (90%: 1,645 · 95%: 1,96 · 99%: 2,576)','E = z·σ/√n','Intervalo: x̄ − E até x̄ + E'],
+ p:'Só é z se σ foi DADO. Se a questão só tem “s” calculado na amostra, é t.',
+ m:'σ “de graça” (veio no enunciado) → z. O magrinho só chama o z quando o σ chega pronto.',
+ look:['icmt','thmz','icp']},
+icmt:{n:'IC da média com σ desconhecido (t)',s:'x̄ ± t·s/√n, gl = n−1',fam:'ic',lab:'icm',
+ f:'x̄ ± t · s/√n   (gl = n − 1)',
+ q:['só existe “s” (desvio padrão da amostra)','“σ desconhecido”, “população normal”, n pequeno (e até n = 40 sem σ)'],
+ st:['gl = n − 1','Ache t na tabela (confiança, gl)','E = t·s/√n','Intervalo: x̄ ± E'],
+ p:'n grande NÃO manda trocar por z se σ continua desconhecido: o critério é σ, não o tamanho.',
+ m:'Só tenho o s? Tô sem σ → t. Tabela t com n − 1.',
+ look:['icmz','thmt','icv']},
+icv:{n:'IC da variância / desvio padrão (χ²)',s:'(n−1)s²/χ²',fam:'ic',lab:'icp',
+ f:'(n−1)s² / χ²(dir)  <  σ²  <  (n−1)s² / χ²(esq)   (gl = n − 1)',
+ q:['“variância”, “desvio padrão populacional”, “variabilidade/precisão da máquina”','IC para σ ou σ²'],
+ st:['gl = n − 1','χ²(dir) (maior, cauda direita) e χ²(esq) (menor, cauda esquerda)','Divida (n−1)s² por cada um: o MAIOR χ² dá o limite INFERIOR','Para σ: tire a raiz dos dois limites'],
+ p:'Intervalo assimétrico: s² não fica no centro. O χ² maior vai no denominador do limite inferior.',
+ m:'Qui de cima embaixo: o qui grandão divide e dá o limite pequeno.',
+ look:['thv','icmt','icp']},
+aasB:{n:'AAS com N finito: margem B',s:'B = 2√Var, Var = p̂q̂/(n−1)·(N−n)/N',fam:'ic',lab:'aas',
+ f:'Var(p̂) = p̂q̂/(n−1) · (N−n)/N · B = 2·√Var · IC: p̂ ± B',
+ q:['AAS SEM reposição de população finita com N dado (ex.: 621 itens)','“fator de correção”, “limite para o erro de estimação”, “estime o total τ = N·p̂”'],
+ st:['p̂ = a/n','Var = p̂q̂/(n−1) · (N−n)/N','B = 2·√Var','τ̂ = N·p̂ com margem N·B'],
+ p:'Se n/N ≥ 5%, o fator (N−n)/N importa. Aqui a margem é 2 erros padrão (B = 2s).',
+ m:'População pequena e já tirei um pedaço grande? O fator (N−n)/N diminui a margem.',
+ look:['icp','np','nm']},
+thmz:{n:'Teste da média com σ conhecido (z)',s:'z = (x̄−μ₀)/(σ/√n)',fam:'th',lab:'th',
+ f:'z = (x̄ − μ₀) / (σ/√n)',
+ q:['“teste/há evidência/α” sobre uma MÉDIA','σ dado como conhecido'],
+ st:['H0 com a igualdade (=, ≤, ≥); Ha é o contrário','z = (x̄ − μ₀)/(σ/√n)','Tabela normal: valor p (bilateral = 2 × cauda)','p ≤ α → rejeita H0; escreva a conclusão'],
+ p:'“No máximo” → H0: ≤. “Pelo menos” → H0: ≥. “Diferente” → Ha: ≠ (bilateral).',
+ m:'Média com σ no enunciado: z. Igualdade sempre em H0.',
+ look:['thmt','icmz','thp']},
+thmt:{n:'Teste da média com σ desconhecido (t)',s:'t = (x̄−μ₀)/(s/√n)',fam:'th',lab:'th',
+ f:'t = (x̄ − μ₀) / (s/√n)   (gl = n − 1)',
+ q:['“teste/α” sobre uma MÉDIA e só há “s” da amostra'],
+ st:['H0 e Ha','t = (x̄ − μ₀)/(s/√n), gl = n − 1','Tabela t: valor crítico ou valor p','Decida e conclua em português'],
+ p:'Mesma conta do z, mas com s e a tabela t.',
+ m:'Média, sem σ, com teste: t com n − 1.',
+ look:['thmz','icmt','thv']},
+thp:{n:'Teste da proporção (z)',s:'z = (p̂−p₀)/√(p₀q₀/n)',fam:'th',lab:'th',
+ f:'z = (p̂ − p₀) / √(p₀·q₀ / n)',
+ q:['“o fabricante garante que no máximo 2%…”, “mais de 60% aprovam?”, “teste”, “α”'],
+ st:['H0/Ha com p₀','p̂ = a/n','z usando p₀ NO denominador','Condição n·p₀ e n·q₀ > 5; decida'],
+ p:'No TESTE o erro padrão usa p₀ (o valor de H0); no IC usa p̂.',
+ m:'Teste de porcentagem: pê-zê, com o p₀ lá embaixo.',
+ look:['icp','thmz','thv']},
+thv:{n:'Teste da variância (χ²)',s:'χ² = (n−1)s²/σ₀²',fam:'th',lab:'th',
+ f:'χ² = (n − 1)·s² / σ₀²   (gl = n − 1)',
+ q:['“teste” sobre variância/desvio padrão','“a variabilidade excede o limite?”'],
+ st:['H0: σ² (≤, = ou ≥) σ₀²','χ² = (n−1)s²/σ₀²','Tabela χ² (gl = n−1): cauda conforme Ha','Decida e conclua'],
+ p:'χ² não é simétrico: “maior que” usa cauda direita; “menor que” cauda esquerda.',
+ m:'Variância = qui-quadrado, sempre (IC ou teste).',
+ look:['icv','thmt','thp']}
+};
+var FTO=['np','nm','pi','est','cong','deff','icp','icmz','icmt','icv','aasB','thmz','thmt','thp','thv'];
+
+/* === gatilhos: [frase da questão, ferramenta, palavra-chave] === */
+var TRG=[
+['Sorteou-se 250 alunos de 5.000 por AAS. Qual a probabilidade de cada aluno ser incluído?','pi','AAS + probabilidade de inclusão'],
+['Qual a probabilidade de inclusão de uma unidade quando se sorteia n de N ao acaso, sem grupos?','pi','probabilidade de inclusão'],
+['Dividiu a população em faixas etárias e sorteou dentro de cada faixa. Quantos entrevistar em cada uma (alocação proporcional)?','est','faixas + alocação proporcional'],
+['Combine as médias dos três estratos para estimar a média geral.','est','média geral dos estratos'],
+['Calcule a média ponderada pelos pesos Wₕ = Nₕ/N.','est','Wₕ = Nₕ/N'],
+['Sorteou 10 de 80 escolas e, dentro de cada escola sorteada, 30 de 300 alunos. Qual o peso de um aluno?','cong','escolas, depois alunos + peso'],
+['Confira se a soma dos pesos amostrais é igual a N.','cong','soma dos pesos = N'],
+['Plano em dois estágios: primeiro escolas, depois alunos. Qual a probabilidade de um aluno entrar?','cong','dois estágios'],
+['Sorteadas 10 de 80 escolas e TODOS os alunos delas foram observados. π de um aluno?','cong','todos os alunos = um estágio, π = m/M'],
+['Qual o efeito do plano (deff) com ρ = 0,05 e conglomerados de 300 alunos?','deff','efeito do plano / ρ'],
+['Qual o tamanho efetivo da amostra de 3.000 alunos num plano por conglomerados?','deff','tamanho efetivo'],
+['Quantos alunos seriam necessários para igualar a precisão de uma AAS de 1.000, dado o deff?','deff','igualar precisão de AAS'],
+['Quantos eleitores devem ser entrevistados para estimar a proporção favorável com 95% de confiança e margem de 3 pontos percentuais?','np','quantos + proporção + margem em pp'],
+['Pesquisa eleitoral, sem estimativa prévia de p, margem de 2%. Qual o tamanho da amostra?','np','sem estimativa prévia → p = 0,5'],
+['Use o cenário mais conservador (pior caso) para calcular quantas pessoas pesquisar.','np','pior caso, p = 0,5'],
+['Qual o tamanho da amostra para estimar o tempo médio de espera com erro máximo de 2 minutos, sabendo que σ = 10 min?','nm','quantos + média + σ'],
+['Quantos clientes pesquisar para estimar a renda média com margem de R$ 50, com desvio padrão de R$ 400?','nm','quantos + renda média + desvio padrão'],
+['120 de 400 clientes aprovaram o serviço. Construa um IC de 95% para a proporção.','icp','x de n + IC proporção'],
+['Qual a margem de erro, com 95% de confiança, de uma pesquisa com 1.600 entrevistados em que 52% são a favor?','icp','margem de erro + n dado'],
+['Estime com 90% de confiança a porcentagem de usuários satisfeitos, em uma amostra de 250.','icp','porcentagem + IC'],
+['Em um lote de N = 621 itens, AAS sem reposição de 60 itens, 11 defeituosos. Estime a proporção e o limite B para o erro.','aasB','N = 621 sem reposição + limite B'],
+['Estime o total τ de itens defeituosos no lote e a margem de erro dessa estimativa.','aasB','estime o total τ'],
+['Em AAS sem reposição com n/N alto, inclua o fator de correção (N − n)/N na variância.','aasB','fator de correção (N−n)/N'],
+['O desvio padrão populacional do peso dos pacotes é conhecido: σ = 8 g. Amostra de 64 pacotes, x̄ = 500 g. IC de 95% para μ.','icmz','σ populacional conhecido'],
+['Sabe-se, por dados históricos, que σ = 12. Construa o IC de 99% para a média.','icmz','sabe-se σ'],
+['Amostra de 16 baterias: média 30 h e desvio padrão amostral 4 h. População aproximadamente normal. IC de 95% para a média.','icmt','só s + normal'],
+['Amostra de 40 funcionários, s = 6 min (σ não é conhecido). IC de 95% para o tempo médio.','icmt','σ desconhecido (mesmo com n = 40)'],
+['Com base em uma amostra de 12 observações (x̄ e s dados), estime a média populacional com 90% de confiança.','icmt','só x̄ e s'],
+['Amostra de 11 garrafas deu s = 2 ml. Construa um IC de 90% para a variância do processo.','icv','IC da variância'],
+['Construa um IC de 95% para o desvio padrão populacional do tempo de resposta.','icv','IC do desvio padrão'],
+['Estime a variabilidade (precisão) da máquina com 95% de confiança.','icv','variabilidade da máquina'],
+['A vida média das lâmpadas é 500 h (σ = 30 h conhecido). Em 36 lâmpadas, x̄ = 490. Teste, com α = 5%, se a média é menor.','thmz','teste + média + σ conhecido'],
+['Há evidência, a 1%, de que a média difere de 100? Dados: n = 50, x̄ = 104 e σ = 15 (dado pelo fabricante).','thmz','evidência + média + σ dado'],
+['Alega-se que o tempo médio de atendimento é de no máximo 8 min. Em 25 atendimentos, x̄ = 8,9 e s = 2. Teste com α = 5%.','thmt','teste + média + s'],
+['Uma máquina deve produzir parafusos de 10 mm. Em 20 parafusos: x̄ = 10,3 e s = 0,5. Teste, a 1%, se a média difere de 10.','thmt','teste + média + s + “difere”'],
+['O fabricante garante que no máximo 2% das peças são defeituosas. Em 500 peças, 16 defeituosas. Teste com α = 5%.','thp','garante que no máximo 2%'],
+['Mais de 60% dos clientes aprovam? Em 200 clientes, 138 aprovam. Teste ao nível de 5%.','thp','mais de 60% + teste'],
+['O processo deve ter variância de no máximo 25. Em 15 unidades, s² = 40. Teste com α = 5%.','thv','teste + variância'],
+['Teste se o desvio padrão populacional é maior que 3, com n = 20 e s = 4, ao nível de 5%.','thv','teste + desvio padrão'],
+['A variabilidade das medidas excede o limite permitido? Teste a variância.','thv','variabilidade excede → teste de σ²']
+];
+
+/* === situações: enunciado com {{palavras-chave}}, ferramenta certa, e uma pergunta de detalhe === */
+var SIT=[
+{id:'S1',tool:'np',t:'Um instituto quer estimar a {{proporção}} de eleitores favoráveis a uma proposta, com 95% de confiança e margem de {{3 pontos percentuais}}. {{Não há pesquisa anterior}}. Quantas pessoas entrevistar?',
+ sub:{q:'Qual p̂ usar na conta?',o:['0,5 (pior caso, dá o maior n)','0,3','0,03','0,95'],a:0,w:'Sem estimativa prévia, p̂q̂ é máximo em p̂ = 0,5 (0,25). Isso garante a margem no pior caso.'},
+ w:'Pergunta “quantas” + alvo é proporção → n₀ = z²·p̂q̂/E². Não é a da média porque não há σ.'},
+{id:'S2',tool:'nm',t:'Um engenheiro quer estimar o {{tempo médio}} de resposta de um sistema com erro máximo de {{2 minutos}} e 95% de confiança. Dados antigos mostram {{σ = 10 min}}. Qual o tamanho da amostra?',
+ sub:{q:'Como arredondar o n encontrado (ex.: 96,04)?',o:['Sempre para cima (97)','Para o inteiro mais próximo (96)','Para baixo (96)','Não arredonda'],a:0,w:'n é número de pessoas e precisa GARANTIR a margem: arredonda para cima.'},
+ w:'“Quantos” + MÉDIA + σ dado → n = (zσ/E)². Se o alvo fosse porcentagem, seria p̂q̂.'},
+{id:'S3',tool:'icp',t:'Uma pesquisa com {{1.600 entrevistados}} apontou {{52% a favor}}. Qual a {{margem de erro}} com 95% de confiança?',
+ sub:{q:'Qual valor crítico entra na conta?',o:['z = 1,96','t = 1,96 com 1.599 gl','χ² da tabela','z = 1,645'],a:0,w:'Proporção é sempre z. 95% bilateral → 1,96.'},
+ w:'Margem de erro com n dado e porcentagem → E = z√(p̂q̂/n), que é a metade do IC da proporção. Não é “tamanho de amostra”, porque n já foi dado.'},
+{id:'S4',tool:'icmz',t:'O {{desvio padrão populacional}} do peso de pacotes é {{conhecido}}: σ = 8 g. Em {{64 pacotes}}, a média foi 500 g. Construa o IC de 95% para μ.',
+ sub:{q:'z ou t?',o:['z, porque σ é conhecido','t, porque a amostra é pequena','χ², porque é desvio padrão','z, porque n ≥ 30 (σ não importa)'],a:0,w:'σ foi dado → z. O critério é “σ conhecido ou não”, não o tamanho de n.'},
+ w:'IC de MÉDIA com σ conhecido → x̄ ± zσ/√n.'},
+{id:'S5',tool:'icmt',t:'Amostra de {{16 baterias}}: duração média 30 h e {{desvio padrão amostral s = 4 h}}. População aproximadamente normal. Construa o IC de 95% para a {{média}}.',
+ sub:{q:'Quantos graus de liberdade?',o:['15 (n − 1)','16 (n)','14 (n − 2)','4 (s)'],a:0,w:'gl = n − 1 = 15. t(0,975; 15) = 2,1314.'},
+ w:'Só existe s (σ desconhecido) → t com n − 1 gl.'},
+{id:'S6',tool:'icp',t:'Em {{400 clientes}}, {{120 aprovaram}} o serviço. Construa um IC de 90% para a {{proporção}} de aprovação.',
+ sub:{q:'Qual condição se confere antes?',o:['n·p̂ > 5 e n·q̂ > 5','população normal','σ conhecido','n ≥ 30 apenas'],a:0,w:'Para usar a normal na proporção: n·p̂ = 120 e n·q̂ = 280, ambos > 5.'},
+ w:'x de n sucessos + porcentagem → IC da proporção (z).'},
+{id:'S7',tool:'icv',t:'Uma máquina enche garrafas. Amostra de {{11 garrafas}} resultou em {{s = 2 ml}}. Construa um IC de 90% para a {{variância}}.',
+ sub:{q:'Qual χ² vai no denominador do limite INFERIOR?',o:['O maior (cauda direita, 18,307)','O menor (cauda esquerda, 3,940)','O mesmo para os dois','Nenhum: usa-se z'],a:0,w:'(n−1)s² dividido pelo χ² MAIOR dá o limite menor. Com 10 gl e 90%: 40/18,307 e 40/3,940.'},
+ w:'Variância → qui-quadrado, intervalo assimétrico.'},
+{id:'S8',tool:'thmz',t:'Uma empresa afirma que a vida média das lâmpadas é {{500 h}}, com {{σ = 30 h conhecido}}. Em {{36 lâmpadas}}, x̄ = 490. {{Teste}}, com α = 5%, se a média é {{menor}}.',
+ sub:{q:'Quais as hipóteses?',o:['H0: μ = 500 · Ha: μ < 500','H0: μ < 500 · Ha: μ = 500','H0: μ = 500 · Ha: μ ≠ 500','H0: μ > 500 · Ha: μ ≤ 500'],a:0,w:'A igualdade fica em H0. “Menor” define Ha: μ < 500, cauda esquerda.'},
+ w:'TESTE de média com σ conhecido → z = (x̄−μ₀)/(σ/√n).'},
+{id:'S9',tool:'thmt',t:'Alega-se que o tempo médio de atendimento é {{no máximo 8 min}}. Em {{25 atendimentos}}: x̄ = 8,9 e {{s = 2}}. Teste com α = 5%.',
+ sub:{q:'Quais as hipóteses?',o:['H0: μ ≤ 8 · Ha: μ > 8','H0: μ ≥ 8 · Ha: μ < 8','H0: μ > 8 · Ha: μ ≤ 8','H0: μ = 8 · Ha: μ ≠ 8'],a:0,w:'“No máximo 8” → μ ≤ 8, e a igualdade vai em H0. Ha: μ > 8.'},
+ w:'TESTE de média + só s → t com 24 gl.'},
+{id:'S10',tool:'thp',t:'Um fabricante {{garante que no máximo 2%}} das peças são defeituosas. Em {{500 peças}}, {{16 são defeituosas}}. {{Teste}} com α = 5%.',
+ sub:{q:'Qual p entra no denominador do erro padrão do z?',o:['p₀ = 0,02 (valor de H0)','p̂ = 0,032 (da amostra)','0,5','q̂'],a:0,w:'No TESTE o erro padrão usa p₀. No IC é que se usa p̂.'},
+ w:'Teste sobre porcentagem → z da proporção. “No máximo 2%” → H0: p ≤ 0,02.'},
+{id:'S11',tool:'thv',t:'Um processo deve ter {{variância de no máximo 25}}. Em {{15 unidades}}, {{s² = 40}}. {{Teste}} com α = 5%.',
+ sub:{q:'Qual cauda do qui-quadrado?',o:['Direita (Ha: σ² > 25)','Esquerda (Ha: σ² < 25)','As duas','Nenhuma: usa-se z'],a:0,w:'H0: σ² ≤ 25 e Ha: σ² > 25 → cauda direita. χ² = 14·40/25 = 22,4 (crítico 23,685).'},
+ w:'Teste de variância → χ² = (n−1)s²/σ₀².'},
+{id:'S12',tool:'pi',t:'Uma escola tem {{5.000 alunos}} e sorteia {{250 por AAS}}. Qual a {{probabilidade de um aluno ser incluído}}?',
+ sub:{q:'E se a seleção fosse sistemática (1 a cada 20)?',o:['A chance de cada um também é 5%, mas continua NÃO sendo AAS','Passa a ser AAS','A chance muda para 1/250','Não dá para calcular'],a:0,w:'Na sistemática π = 1/k = 5% também. Mas só existem 20 amostras possíveis, então não é AAS.'},
+ w:'AAS, sem grupos → π = n/N = 250/5.000 = 5%.'},
+{id:'S13',tool:'est',t:'Hospitais divididos em {{estratos}}: {{600 públicos}} (média 72) e {{400 privados}} (média 84). Amostra de {{100}} com {{alocação proporcional}}. Quantos de cada tipo e qual a média geral?',
+ sub:{q:'A média geral é…',o:['Ponderada pelo tamanho: 0,6·72 + 0,4·84','Simples: (72 + 84)/2','A do maior estrato','A do estrato mais variável'],a:0,w:'Média ponderada: 0,6·72 + 0,4·84 = 76,8. A simples daria 78 e estaria errada.'},
+ w:'Grupos sorteados em TODOS os estratos → nₕ = n·Wₕ e ȳₛₜ = ΣWₕ·ȳₕ.'},
+{id:'S14',tool:'cong',t:'Há {{80 escolas}}; {{10 são sorteadas}} e, em cada uma, {{30 de 300 alunos}} são sorteados. Qual a probabilidade de um aluno entrar e qual o seu {{peso}}?',
+ sub:{q:'A soma dos pesos de toda a amostra deve dar…',o:['N (população de alunos)','n (alunos na amostra)','1','M (nº de escolas)'],a:0,w:'Cada peso é “quantos alunos esse representa”: somando tudo recupera a população N.'},
+ w:'Dois estágios → π = (m/M)·(mᵢ/Mᵢ) = (10/80)·(30/300) = 0,0125 e w = 80.'},
+{id:'S15',tool:'deff',t:'Plano por conglomerados com {{n = 3.000}} alunos, tamanho médio dos conglomerados M̄ = 300 e {{ρ = 0,05}}. Qual o {{tamanho efetivo}} da amostra?',
+ sub:{q:'Como arredondar o n efetivo (188,09)?',o:['Para baixo (188)','Para cima (189)','Para 3.000','Não arredonda'],a:0,w:'n efetivo é “quanto a amostra vale”: arredonda para baixo. Já o n NECESSÁRIO para igualar uma AAS arredonda para cima.'},
+ w:'deff = 1 + (M̄−1)ρ = 15,95 e n efetivo = n/deff.'},
+{id:'S16',tool:'aasB',t:'Em um lote de {{N = 621}} itens, uma {{AAS sem reposição}} de {{60}} itens encontrou 11 defeituosos. Estime a proporção e o {{limite B}} para o erro.',
+ sub:{q:'Por que aparece o fator (N − n)/N?',o:['A amostra é ~10% de uma população finita (≥ 5%)','Porque a população é normal','Porque σ é desconhecido','Para arredondar o n'],a:0,w:'Quando n/N ≥ 5% sem reposição, ignorar o fator superestima a margem.'},
+ w:'AAS sem reposição com N dado → Var = p̂q̂/(n−1)·(N−n)/N e B = 2√Var.'},
+{id:'S17',tool:'icmt',t:'Amostra de {{40 funcionários}}: tempo médio 22 min e {{s = 6 min}}. O σ da população {{não é conhecido}}. Construa o IC de 95% para a média.',
+ sub:{q:'n = 40 é grande. Mesmo assim, a distribuição é…',o:['t com 39 gl, porque σ é desconhecido','z, porque n ≥ 30','χ² com 39 gl','z com 40 gl'],a:0,w:'O que decide é σ: desconhecido → t. (Com n grande o t fica quase igual ao z, mas a regra segue sendo t.)'},
+ w:'Média sem σ → t com n − 1 gl.'},
+{id:'S18',tool:'thp',t:'Uma pesquisa pergunta se {{mais de 60%}} dos clientes aprovam. Em {{200 clientes}}, {{138 aprovam}}. {{Teste}} a 5%.',
+ sub:{q:'Quais as hipóteses?',o:['H0: p ≤ 0,60 · Ha: p > 0,60','H0: p > 0,60 · Ha: p ≤ 0,60','H0: p = 0,69 · Ha: p ≠ 0,69','H0: p̂ = 0,60 · Ha: p̂ > 0,60'],a:0,w:'“Mais de 60%” vira Ha: p > 0,60 e a igualdade vai em H0. Hipóteses são sobre p (parâmetro), nunca p̂.'},
+ w:'Porcentagem + teste → z da proporção, não IC.'},
+{id:'S19',tool:'thmt',t:'Uma máquina deve produzir parafusos de {{10 mm}}. Em {{20}} parafusos: x̄ = 10,3 e {{s = 0,5}}. Teste, a 1%, se a média {{difere}} de 10.',
+ sub:{q:'Como obter o valor p?',o:['2 × a área de uma cauda (bilateral)','A área de uma cauda só','1 − α','A mesma do IC'],a:0,w:'“Difere” → Ha: μ ≠ 10, bilateral: valor p = 2 × cauda. t = 0,3/(0,5/√20) = 2,683 com 19 gl.'},
+ w:'Teste de média sem σ → t.'},
+{id:'S20',tool:'icv',t:'Um laboratório quer um IC de {{95%}} para o {{desvio padrão populacional}} do tempo de resposta (n = 21, s = 3).',
+ sub:{q:'Como obter o IC do desvio padrão?',o:['Tira a raiz dos dois limites do IC da variância','Divide o IC da variância por 2','Usa z·s/√n','Usa t·s/√n'],a:0,w:'Constrói-se o IC de σ² com χ² e tira-se a raiz quadrada dos dois limites.'},
+ w:'Desvio padrão/variância → sempre χ².'},
+{id:'S21',tool:'np',t:'Uma cidade tem {{N = 2.000}} moradores. Para estimar a {{proporção}} com margem de 3 pp e 95%, o cálculo inicial deu n₀ = 1.068. Qual o ajuste?',
+ sub:{q:'Qual correção?',o:['n = n₀/(1 + (n₀−1)/N) ≈ 697','n = n₀ + N','n = n₀·N','Nenhuma: n₀ vale sempre'],a:0,w:'n₀/N = 53% ≥ 5% → usa a correção de população finita: 1068/(1+1067/2000) ≈ 697.'},
+ w:'Tamanho de amostra para proporção, com correção para N finito.'},
+{id:'S22',tool:'icmz',t:'Um técnico sabe, por série histórica, que o {{σ do processo é 12}}. Em {{36 medidas}}, x̄ = 100. Construa o IC de {{99%}} para μ.',
+ sub:{q:'Qual valor crítico?',o:['z = 2,576','t = 2,576','z = 1,96','z = 1,645'],a:0,w:'99% bilateral → z = 2,576.'},
+ w:'σ dado → z.'},
+{id:'S23',tool:'cong',t:'Foram sorteadas {{10 de 80 escolas}} e {{TODOS os alunos}} delas entraram na amostra. Qual a probabilidade de inclusão de um aluno?',
+ sub:{q:'Quantos estágios há?',o:['Um: π = m/M = 10/80','Dois: π = (10/80)·(30/300)','Zero: é AAS','Depende de ρ'],a:0,w:'Se todos os alunos da escola sorteada entram, π₂ = 1 e só o primeiro sorteio conta: π = 0,125.'},
+ w:'Sorteio de grupos → conglomerados.'},
+{id:'S24',tool:'deff',t:'Um plano por conglomerados com ρ = 0,05 e M̄ = 300 tem n = 3.000. Para ter a mesma precisão de uma {{AAS}}, quantos alunos seriam necessários?',
+ sub:{q:'Como arredondar este n?',o:['Para cima','Para baixo','Para o mais próximo','Não arredonda'],a:0,w:'n necessário = n·deff arredonda para cima (precisa GARANTIR a precisão).'},
+ w:'Comparar com AAS → deff.'}
+];
+
+/* === problemas guiados (passo a passo com contas) === */
+function gz(c){return c>=.989?2.576:c>=.949?1.96:1.645}
+var GUI=[
+{id:'G1',tool:'np',t:'Quantas pessoas entrevistar para estimar a proporção de eleitores favoráveis com {{95% de confiança}}, margem de {{3 pontos percentuais}} e sem estimativa prévia?',
+ s2:{q:'Monte a conta:',o:['n₀ = 1,96² · 0,5 · 0,5 / 0,03²','n₀ = 1,96 · 0,5 / 0,03','n₀ = (1,96 · 0,03 / 0,5)²','n₀ = 1,96² · 0,03² / 0,25'],a:0},
+ calc:function(){var n0=Math.pow(gz(.95),2)*.25/(0.03*0.03);return{v:Math.ceil(n0-1e-9),tol:1,u:'pessoas',show:['z = 1,96 · E = 0,03 · p̂q̂ = 0,25','n₀ = 3,8416 · 0,25 / 0,0009 = '+fmt(n0,2),'arredonda para cima → '+Math.ceil(n0-1e-9)],c:{ok:'Devem ser entrevistadas, no mínimo, 1.068 pessoas.',bad:['Devem ser entrevistadas 1.067 pessoas, arredondando para baixo.','A margem de erro é de 1.068 pessoas.']}}}},
+{id:'G2',tool:'nm',t:'Estimar o tempo médio de espera com erro máximo de {{2 min}}, {{95%}} de confiança e {{σ = 10 min}}. Qual o n?',
+ s2:{q:'Monte a conta:',o:['n = (1,96 · 10 / 2)²','n = 1,96² · 0,25 / 2²','n = (1,96 · 2 / 10)²','n = 1,96 · 10² / 2'],a:0},
+ calc:function(){var n=Math.pow(gz(.95)*10/2,2);return{v:Math.ceil(n-1e-9),tol:0,u:'pessoas',show:['z·σ/E = 1,96·10/2 = '+fmt(gz(.95)*5,2),'n = '+fmt(n,2)+' → arredonda para cima → '+Math.ceil(n-1e-9)],c:{ok:'São necessárias, no mínimo, 97 observações.',bad:['São necessárias 96 observações (arredondando para baixo).','O erro máximo é de 97 minutos.']}}}},
+{id:'G3',tool:'icp',t:'Pesquisa com {{n = 1.600}} e {{52% a favor}}. Qual a margem de erro (95%)?',
+ s2:{q:'Monte a conta:',o:['E = 1,96 · √(0,52·0,48/1600)','E = 1,96 · √(0,52·0,48)·1600','E = 1,96 · 0,52/√1600','E = t · √(0,52·0,48/1600)'],a:0},
+ calc:function(){var E=gz(.95)*Math.sqrt(.52*.48/1600);return{v:+(E*100).toFixed(2),tol:.03,u:'pontos percentuais',show:['p̂q̂/n = 0,2496/1600 = 0,000156','√ = 0,0125 · 1,96 = '+fmt(E,4),'E = '+fmt(E*100,2)+' pp'],c:{ok:'A margem de erro é de aproximadamente 2,45 pontos percentuais.',bad:['A margem de erro é de 52%.','A margem de erro é de 2,45 pessoas.']}}}},
+{id:'G4',tool:'icmz',t:'σ conhecido = {{8 g}}. Amostra de {{64}} pacotes, x̄ = {{500 g}}. IC de {{95%}} para μ. Qual o limite SUPERIOR?',
+ s2:{q:'Qual valor crítico?',o:['z = 1,96','t = 1,998 (63 gl)','χ² (63 gl)','z = 1,645'],a:0},
+ calc:function(){var E=gz(.95)*8/8;return{v:+(500+E).toFixed(2),tol:.02,u:'g',show:['E = 1,96·8/√64 = 1,96·1 = '+fmt(E,2),'IC: 500 ± 1,96 → 498,04 a 501,96'],c:{ok:'Com 95% de confiança, μ está entre 498,04 g e 501,96 g (a confiança é do procedimento).',bad:['Há 95% de probabilidade de μ estar entre 498,04 e 501,96.','95% dos pacotes pesam entre 498,04 g e 501,96 g.']}}}},
+{id:'G5',tool:'icmt',t:'Amostra de {{16}} baterias: x̄ = {{30 h}}, {{s = 4 h}} (σ desconhecido). IC de {{95%}} para μ. Qual o limite INFERIOR?',
+ s2:{q:'Qual valor crítico?',o:['t = 2,1314 (15 gl)','z = 1,96','t = 2,1199 (16 gl)','χ² = 24,996'],a:0},
+ calc:function(){var t=tquant(.975,15),E=t*4/4;return{v:+(30-E).toFixed(2),tol:.02,u:'h',show:['gl = 15 → t = '+fmt(t,4),'E = 2,1314·4/√16 = '+fmt(E,3),'IC: 30 ± '+fmt(E,2)+' → '+fmt(30-E,2)+' a '+fmt(30+E,2)],c:{ok:'Com 95% de confiança, a duração média está entre 27,87 h e 32,13 h.',bad:['Com 95% de confiança, 95% das baterias duram entre 27,87 h e 32,13 h.','A duração média é 2,13 h.']}}}},
+{id:'G6',tool:'icp',t:'Em {{400}} clientes, {{120}} aprovaram. IC de {{90%}} para a proporção. Qual o limite SUPERIOR?',
+ s2:{q:'Qual valor crítico?',o:['z = 1,645','z = 1,96','t = 1,649 (399 gl)','χ² (399 gl)'],a:0},
+ calc:function(){var p=.3,z=gz(.90),E=z*Math.sqrt(p*.7/400);return{v:+(p+E).toFixed(4),tol:.0006,u:'(decimal)',show:['p̂ = 120/400 = 0,30 · z(90%) = 1,645','E = 1,645·√(0,3·0,7/400) = '+fmt(E,4),'IC: 0,30 ± '+fmt(E,4)+' → '+fmt(p-E,4)+' a '+fmt(p+E,4)],c:{ok:'Com 90% de confiança, a proporção de aprovação está entre 26,2% e 33,8%.',bad:['Com 90% de confiança, 90% dos clientes aprovam.','A proporção de aprovação é exatamente 30%, com erro de 90%.']}}}},
+{id:'G7',tool:'icv',t:'Amostra de {{11}} garrafas, {{s = 2 ml}}. IC de {{90%}} para a variância. Qual o limite SUPERIOR?',
+ s2:{q:'Qual χ² divide para o limite SUPERIOR?',o:['O menor (3,940, cauda esquerda)','O maior (18,307)','z = 1,645','t = 1,812'],a:0},
+ calc:function(){var gl=10,R=chiquant(.95,gl),L=chiquant(.05,gl),num=gl*4;return{v:+(num/L).toFixed(2),tol:.06,u:'ml²',show:['gl = 10 · (n−1)s² = 10·4 = 40','χ²(dir) = '+fmt(R,3)+' e χ²(esq) = '+fmt(L,3),'inferior = 40/'+fmt(R,3)+' = '+fmt(num/R,3),'superior = 40/'+fmt(L,3)+' = '+fmt(num/L,3)],c:{ok:'Com 90% de confiança, a variância está entre 2,18 e 10,15 ml².',bad:['Com 90% de confiança, a variância é 4 ml².','A variância está entre 2,18 e 10,15 ml com probabilidade de 90%.']}}}},
+{id:'G8',tool:'thmz',t:'H0: μ = 500; Ha: μ < 500. σ = {{30}} (conhecido), n = {{36}}, x̄ = {{490}}, α = 5%. Calcule o valor de z.',
+ s2:{q:'Qual a estatística?',o:['z = (490 − 500)/(30/√36)','t = (490 − 500)/(30/√36)','z = (490 − 500)/30','χ² = 35·30²/500'],a:0},
+ calc:function(){var z=(490-500)/(30/6),p=ncdf(z);return{v:z,tol:.01,u:'',show:['EP = 30/√36 = 5','z = −10/5 = −2,00','p = P(Z < −2) = '+fmt(p,4)+' ≤ 0,05 → rejeita H0'],c:{ok:'Rejeita H0: há evidência, a 5%, de que a vida média é menor que 500 h.',bad:['Não rejeita H0: está provado que a vida média é 500 h.','Rejeita H0: há evidência de que a vida média é maior que 500 h.']}}}},
+{id:'G9',tool:'thp',t:'H0: p ≤ 0,02; Ha: p > 0,02. n = {{500}}, {{16}} defeituosas, α = 5%. Calcule o z.',
+ s2:{q:'Qual a estatística?',o:['z = (p̂ − 0,02)/√(0,02·0,98/500)','z = (p̂ − 0,02)/√(p̂·q̂/500)','t com 499 gl','χ² = 499·p̂/0,02'],a:0},
+ calc:function(){var ph=16/500,z=(ph-.02)/Math.sqrt(.02*.98/500),p=1-ncdf(z);return{v:+z.toFixed(3),tol:.02,u:'',show:['p̂ = 16/500 = 0,032','EP = √(0,02·0,98/500) = 0,00626','z = 0,012/0,00626 = '+fmt(z,3),'p = P(Z > z) = '+fmt(p,4)+' ≤ 0,05 → rejeita H0'],c:{ok:'Rejeita H0: há evidência, a 5%, de que a taxa de defeituosas passa de 2%.',bad:['Não rejeita H0: está provado que a taxa é de no máximo 2%.','Rejeita H0: está provado que 3,2% é a taxa verdadeira.']}}}},
+{id:'G10',tool:'thv',t:'H0: σ² ≤ 25; Ha: σ² > 25. n = {{15}}, s² = {{40}}, α = 5%. Calcule o χ² e compare com o crítico.',
+ s2:{q:'Qual a estatística e a cauda?',o:['χ² = (n−1)s²/σ₀², cauda direita','χ² = s²/σ₀², cauda esquerda','z = (s² − 25)/√25','t = (s² − 25)/(s/√n)'],a:0},
+ calc:function(){var x=14*40/25,cr=chiquant(.95,14);return{v:+x.toFixed(2),tol:.02,u:'',show:['χ² = 14·40/25 = '+fmt(x,2),'crítico (cauda direita, 5%, 14 gl) = '+fmt(cr,3),fmt(x,2)+' < '+fmt(cr,3)+' → NÃO rejeita H0'],c:{ok:'Não rejeita H0: não há evidência suficiente de que a variância passe de 25.',bad:['Rejeita H0: há evidência de que a variância passa de 25.','Não rejeita H0: está provado que a variância é no máximo 25.']}}}},
+{id:'G11',tool:'est',t:'Estratos: {{N₁ = 600}} (ȳ₁ = 72) e {{N₂ = 400}} (ȳ₂ = 84). Amostra {{n = 100}}, alocação proporcional. Qual a média geral?',
+ s2:{q:'Como combinar as médias?',o:['ȳ = 0,6·72 + 0,4·84','ȳ = (72 + 84)/2','ȳ = 72 + 84','ȳ = 72·84/100'],a:0},
+ calc:function(){var y=.6*72+.4*84;return{v:y,tol:.05,u:'',show:['W₁ = 600/1000 = 0,6 e W₂ = 0,4 → n₁ = 60 e n₂ = 40','ȳₛₜ = 0,6·72 + 0,4·84 = '+fmt(y,1)],c:{ok:'A média geral estimada é 76,8, com 60 elementos do estrato 1 e 40 do estrato 2.',bad:['A média geral é 78, a média simples dos estratos.','A média geral é 72, a do estrato maior.']}}}},
+{id:'G12',tool:'cong',t:'M = {{80}} escolas, m = {{10}} sorteadas; em cada uma, mᵢ = {{30}} de Mᵢ = {{300}}. Qual o peso w de um aluno?',
+ s2:{q:'Monte π:',o:['π = (10/80)·(30/300)','π = 10/80','π = 30/300','π = (10 + 30)/(80 + 300)'],a:0},
+ calc:function(){var pi=(10/80)*(30/300);return{v:1/pi,tol:.1,u:'alunos',show:['π₁ = 10/80 = 0,125 · π₂ = 30/300 = 0,1','π = 0,0125','w = 1/π = '+fmt(1/pi,0)],c:{ok:'Cada aluno da amostra representa 80 alunos da população; Σw = 300·80 = 24.000 = N.',bad:['Cada aluno representa 0,0125 aluno.','Cada aluno representa 8 alunos.']}}}},
+{id:'G13',tool:'deff',t:'n = {{3.000}}, M̄ = {{300}}, ρ = {{0,05}}. Qual o tamanho efetivo (n efetivo)?',
+ s2:{q:'Monte o deff:',o:['deff = 1 + (300 − 1)·0,05','deff = 1 + 300·0,05²','deff = 300·0,05','deff = 1 − 0,05'],a:0},
+ calc:function(){var d=1+299*.05,n=3000/d;return{v:Math.floor(n),tol:.5,u:'',show:['deff = 1 + 299·0,05 = '+fmt(d,2),'n efetivo = 3.000/'+fmt(d,2)+' = '+fmt(n,2)+' → para baixo → '+Math.floor(n)],c:{ok:'A amostra de 3.000 alunos vale por apenas 188 de uma AAS.',bad:['A amostra de 3.000 alunos vale por 189 de uma AAS (arredondando para cima).','A amostra vale por 3.000, pois n não muda.']}}}},
+{id:'G14',tool:'aasB',t:'N = {{621}}, AAS sem reposição, n = {{60}}, {{11}} defeituosos. Qual o limite B do erro de estimação de p?',
+ s2:{q:'Qual variância?',o:['Var = p̂q̂/(n−1) · (N−n)/N','Var = p̂q̂/n','Var = p̂q̂/(n−1) · n/N','Var = (N−n)/N'],a:0},
+ calc:function(){var ph=11/60,V=ph*(1-ph)/59*(561/621),B=2*Math.sqrt(V);return{v:+B.toFixed(4),tol:.0006,u:'(decimal)',show:['p̂ = 11/60 = '+fmt(ph,4),'Var = '+fmt(ph*(1-ph)/59,6)+' · 561/621 = '+fmt(V,6),'B = 2·√Var = '+fmt(B,4)],c:{ok:'Estimamos ~18,3% de defeituosos no lote, com limite de erro B ≈ 0,096.',bad:['Estimamos 18,3% de defeituosos, com margem de 11 itens.','Estimamos 11 defeituosos no lote.']}}}}
+];
+
 /* ===== MATEMÁTICA (puro, sem DOM) ===== */
 function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.3275911*x);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
 /* cdf normal com alta precisão (série/fração contínua via erfc de W. J. Cody simplificada pela gamma incompleta) */
@@ -878,7 +1183,7 @@ function labEstr(rows,n){var N=0;rows.forEach(function(r){N+=r.N});var out=[],ys
 
 /* ===== ESTADO ===== */
 var KEY='n3_amostragem_v1';
-function fresh(){return{v:1,ans:{},wrong:{},cards:{},xp:0,days:{},read:{},diss:{},dtxt:{},plan:{},dg:{},cfg:{name:'',exam:'',h1:3,h2:1,scope:null,prior:{},focus:[],skip:[],depth:'full',dmode:'adaptive',eli:true,ready:false},diagDone:false,hist:[]}}
+function fresh(){return{v:1,ans:{},wrong:{},cards:{},xp:0,days:{},read:{},diss:{},dtxt:{},plan:{},dg:{},cfg:{name:'',exam:'',h1:3,h2:1,scope:null,prior:{},focus:[],skip:[],depth:'full',dmode:'adaptive',eli:true,ready:false},diagDone:false,hist:[],fx:{}}}
 var S=(function(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1){var f=fresh();for(var k in f)if(!(k in s))s[k]=f[k];for(var k2 in f.cfg)if(!(k2 in s.cfg))s.cfg[k2]=f.cfg[k2];return s}}catch(e){}return fresh()})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var V,Q=null,TMR=null;
@@ -909,7 +1214,7 @@ function dgEst(){var ex=S.cfg.dmode==='quick'?1:S.cfg.dmode==='full'?3:2.4,tot=0
 function diagDoneCount(){return TS().filter(function(t){return dgStop(t.id)}).length}
 function bar(m){var l=lvl(m),k=m.tested?Math.round(m.m*10):0,h='<div class="seg" style="--c:'+l.c+'">';for(var i=0;i<10;i++)h+='<i'+(i<k?' class="on"':'')+' style="--d:'+(i*35)+'ms"></i>';return h+'</div>'}
 /* ===== NAVEGAÇÃO ===== */
-var TABS=[['home','Início'],['plan','Plano'],['learn','Lições'],['cards','Cartões'],['drill','Treino'],['diss','Dissertativas'],['lab','Lab'],['sim','Simulado'],['cheat','Colinha'],['cfg','Config']];
+var TABS=[['home','Início'],['plan','Plano'],['qual','Qual fórmula?'],['learn','Lições'],['cards','Cartões'],['drill','Treino'],['diss','Dissertativas'],['lab','Lab'],['sim','Simulado'],['cheat','Colinha'],['cfg','Config']];
 function nav(){var h='<i id="ind"></i>';TABS.forEach(function(t){h+='<button class="tab" data-t="'+t[0]+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'});$('nav').innerHTML=h}
 function tabOn(t){var bs=document.querySelectorAll('#nav .tab'),on=null,i;for(i=0;i<bs.length;i++){var is=bs[i].getAttribute('data-t')===t;bs[i].className='tab'+(is?' on':'');if(is)on=bs[i]}
   var ind=$('ind'),nv=$('nav');if(on&&ind){ind.style.transform='translateX('+on.offsetLeft+'px) scaleX('+(on.offsetWidth/100)+')';if(nv.scrollTo)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}}
@@ -924,11 +1229,11 @@ function sect(t){var s=SECT[t],st=stats(),c='';if(!s)return '';
   else if(t==='cards')c=chip(st.f+'/'+CARDS.length,'cartões firmes')+chip(CARDS.length,'no baralho');
   else if(t==='learn')c=chip(st.rd+'/'+TS().length,'lições lidas')+chip(TS().length,'tópicos');
   else if(t==='diss')c=chip(st.ds+'/'+DISS.length,'feitas')+chip(DISS.length,'no total');
-  else if(t==='sim')c=chip('24','questões (mini)')+chip('35 min','tempo')+chip(st.pc+'%','acerto geral');
+  else if(t==='qual')c=fxChips();else if(t==='sim')c=chip('24','questões (mini)')+chip('35 min','tempo')+chip(st.pc+'%','acerto geral');
   return '<div class="sect"><span class="glyph">'+s[0]+'</span><div><h1>'+s[1]+'</h1><p>'+s[2]+'</p></div></div>'+(c?'<div class="stats">'+c+'</div>':'')}
 function tile(t,click,sub,subc){var m=mast(t.id),l=lvl(m);return '<div class="world" onclick="'+click+'"><div class="trw">'+gl(t.id)+'<div class="tx"><div class="tn">'+t.n+' <small>'+t.b+'</small></div>'+bar(m)+'<div class="tl" style="color:'+(subc||l.c)+'">'+(sub||(l.n+(m.tested?' · '+Math.round(m.m*100)+'%':'')))+'</div></div></div></div>'}
 function go(t,a){stopTimer();Q=null;CQ=null;window.scrollTo(0,0);tabOn(t);
-  ({home:vHome,plan:vPlan,learn:vLearn,cards:vCards,drill:vDrill,diss:vDiss,lab:vLab,sim:vSim,cheat:vCheat,cfg:vCfg})[t](a);
+  ({home:vHome,plan:vPlan,learn:vLearn,cards:vCards,drill:vDrill,diss:vDiss,lab:vLab,sim:vSim,cheat:vCheat,cfg:vCfg,qual:vQual})[t](a);
   if(!a&&SECT[t]){var h2=V.querySelector('.card>h2');if(h2&&DUP.indexOf(h2.textContent.trim())>=0)h2.parentNode.removeChild(h2);V.insertAdjacentHTML('afterbegin',sect(t))}
   hud()}
 function hud(){var lv=Math.floor(S.xp/100)+1;if($('lvn'))$('lvn').textContent=lv;if($('xpf'))$('xpf').style.setProperty('--p',((S.xp%100)/100).toFixed(2));if($('xpn'))$('xpn').textContent=S.xp+' XP';
@@ -963,7 +1268,7 @@ function vHome(){
   L.forEach(function(x){h+='<div><i style="background:'+x[2]+'"></i><b>'+c[x[0]]+'</b> '+x[1]+'</div>'});
   h+='<div class="atkh">ATACAR PRIMEIRO</div>';
   atk.forEach(function(t){var l=lvl(mast(t.id));h+='<div class="atk" onclick="openLesson(\''+t.id+'\')">'+gl(t.id)+'<span>'+t.n+'</span><em style="color:'+l.c+'">'+l.n+'</em></div>'});
-  h+='</div></div></div><div class="sec">Todos os tópicos</div><div class="worlds">';
+  h+='</div></div></div>'+fxPromo()+'<div class="sec">Todos os tópicos</div><div class="worlds">';
   T.forEach(function(t){h+=tile(t,"openLesson('"+t.id+"')")});
   h+='</div>';
   h+='<div class="card tips"><h2>Receita para o dia da prova</h2><div class="tipg"><div><b>01</b><p><u>Nunca deixe dissertativa em branco.</u> Em branco é zero garantido; definição + diferença + exemplo costuma render nota parcial.</p></div><div><b>02</b><p>Ache a palavra-chave: <i>parâmetro/estatística</i>? <i>sem lista, custo alto</i>? <i>σ conhecido?</i> <i>pelo menos / no máximo</i>?</p></div><div><b>03</b><p>Numéricas: escreva a fórmula antes de substituir. n arredonda para <u>cima</u>; n efetivo para <u>baixo</u>.</p></div><div><b>04</b><p>Veja se a prova traz fórmulas e tabelas (z, t, χ²). Se trouxer, treine achar o valor crítico.</p></div></div></div>';
@@ -1091,12 +1396,13 @@ function buildPlan(){
   var D=daysLeft(),SD=Math.max(0,D-1),B1=S.cfg.h1*60,days=[],k=0,extra=[];
   for(var d=0;d<SD;d++){var arr=[],acc=0;
     while(k<steps.length&&(acc+steps[k].min<=B1||!arr.length)){arr.push(steps[k]);acc+=steps[k].min;k++}
+    arr.push({id:'fx'+d,kind:'qual',min:15,lb:'Qual fórmula? Rodízio de 12 itens (escolher a ferramenta certa)'});
     if(d===SD-1)arr.push({id:'sim'+d,kind:'sim',min:35,lb:'Simulado (24 questões, cronometrado) — retesta e atualiza o plano'});
     else arr.push({id:'ck'+d,kind:'checkin',min:12,lb:'Check-in: 10 questões dos pontos fracos (atualiza o plano)'});
     if(arr.length===1)arr.unshift({id:'rv'+d,kind:'wrong',min:10,lb:'Revisar meus erros'});
     var tot=0;arr.forEach(function(s){tot+=s.min});days.push({label:dayLabel(d,false),steps:arr,total:tot})}
   while(k<steps.length)extra.push(steps[k++]);
-  var B2=Math.max(S.cfg.h2*60,25),tm=[{id:'t1',kind:'cheat',min:10,lb:'Ler a colinha de fórmulas'},{id:'t2',kind:'wrong',min:12,lb:'Refazer só os meus erros'},{id:'t3',kind:'cards',t:null,min:10,lb:'Cartões dos pontos fracos'},{id:'t4',kind:'diss',t:'',min:8,lb:'Dissertativas: só os pontos-chave'},{id:'t5',kind:'cheat',min:3,lb:'Receita da prova: não deixar nada em branco'}],tm2=[],a2=0;
+  var B2=Math.max(S.cfg.h2*60,25),tm=[{id:'t1',kind:'cheat',min:10,lb:'Ler a colinha de fórmulas'},{id:'t2',kind:'wrong',min:12,lb:'Refazer só os meus erros'},{id:'t6',kind:'qual',min:15,lb:'Qual fórmula? Rodízio de 12 itens'},{id:'t3',kind:'cards',t:null,min:10,lb:'Cartões dos pontos fracos'},{id:'t4',kind:'diss',t:'',min:8,lb:'Dissertativas: só os pontos-chave'},{id:'t5',kind:'cheat',min:3,lb:'Receita da prova: não deixar nada em branco'}],tm2=[],a2=0;
   tm.forEach(function(s){if(a2+s.min<=B2){tm2.push(s);a2+=s.min}});
   days.push({label:dayLabel(D-1,true),steps:tm2,total:a2,fin:true});
   return{days:days,extra:extra}}
@@ -1104,7 +1410,7 @@ function act(k,t){
   if(k==='checkin')return startQuiz(pick(10),{title:'Check-in'});if(k==='lesson')return openLesson(t);if(k==='cards')return cardsStart(t?t.split(','):null,!!t);
   if(k==='quiz'){var m=mast(t);return startQuiz(sortQ(pool(t)).slice(0,lvl(m).k==='crit'?12:6),{title:TOP(t).s})}
   if(k==='lab')return go('lab',TOP(t).lab);if(k==='diss')return go('diss',t||undefined);if(k==='sim')return go('sim');
-  if(k==='cheat')return go('cheat');if(k==='wrong')return drillWrong()}
+  if(k==='qual')return fxRun(fxBuild({n:12}),'Rodízio');if(k==='cheat')return go('cheat');if(k==='wrong')return drillWrong()}
 function togg(id){if(S.plan[id])delete S.plan[id];else{S.plan[id]=1;addXp(5)}save();var y=window.scrollY;V.classList.add('noanim');go('plan');window.scrollTo(0,y);setTimeout(function(){V.classList.remove('noanim')},300)}
 function vPlan(){
   if(!S.diagDone&&diagPending()&&diagDoneCount()<Math.ceil(TS().length/2)){V.innerHTML='<div class="card hero"><h2>O plano ainda não existe</h2><p>Primeiro eu preciso testar você. O plano nasce do que você erra ou não sabe, então o diagnóstico é o passo mais importante.</p><button class="btn pen xl" onclick="startDiag()">Fazer diagnóstico</button></div>';return}
@@ -1184,6 +1490,144 @@ var PM={on:false,left:25*60,brk:false,t:null};
 function pmDraw(){var e=$('pm');if(e)e.textContent=(PM.on?'⏸ ':'▶ ')+(PM.brk?'pausa ':'foco ')+Math.floor(PM.left/60)+':'+('0'+PM.left%60).slice(-2)}
 function pmTog(){PM.on=!PM.on;if(PM.on)PM.t=setInterval(function(){PM.left--;if(PM.left<=0){PM.brk=!PM.brk;PM.left=PM.brk?5*60:25*60;try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.start();setTimeout(function(){o.stop()},350)}catch(e){}document.title=PM.brk?'☕ pausa!':'🎯 foco!'}pmDraw()},1000);else clearInterval(PM.t);pmDraw()}
 window.onload=function(){V=$('view');nav();pmDraw();go(S.cfg.ready||S.diagDone||Object.keys(S.ans).length?'home':'cfg');setInterval(hud,30000)};
+
+/* ===== QUAL FÓRMULA? — memorizar QUANDO usar cada ferramenta ===== */
+SECT.qual=['⌘','Qual fórmula?','Aprenda a reconhecer a situação e escolher a ferramenta certa. É o que mais pesa nas últimas questões.'];
+function FS(){return S.fx||(S.fx={})}
+function mk(s){return esc(s).replace(/\{\{(.+?)\}\}/g,'<mark class="clue">$1</mark>')}
+function fglyph(tool,c){return '<span class="glyph sm'+(c?' '+c:'')+'">'+FAM[FT[tool].fam][0]+'</span>'}
+function fxBox(k){var e=FS()[k];return e?e.b:-1}
+function fxW(k){var b=fxBox(k);return b<0?3:[5,3,1.2,.4][b]}
+function fxRec(k,tool,ok){var e=FS()[k]||(FS()[k]={b:0,tool:tool,n:0,c:0});e.tool=tool;e.n++;if(ok){e.c++;e.b=Math.min(3,e.b+1)}else e.b=0;save()}
+function fxLvl(id){var ks=Object.keys(FS()).filter(function(k){return FS()[k].tool===id});if(!ks.length)return{k:'none',n:'sem treino',c:'#7f93c9',m:0,tested:false};var s=0,n=0,c=0;ks.forEach(function(k){s+=FS()[k].b;n+=FS()[k].n;c+=FS()[k].c});var a=s/ks.length,m=Math.min(1,a/3);
+  return a<1?{k:'crit',n:'crítico',c:'#ff7e92',m:Math.max(.1,m),tested:true}:a<2.2?{k:'mid',n:'reforçar',c:'#ffd166',m:Math.max(.4,m),tested:true}:{k:'ok',n:'firme',c:'#5cf0a4',m:Math.max(.85,m),tested:true}}
+function fxStats(){var a=0,c=0,t=0,f=0;for(var k in FS()){a+=FS()[k].n;c+=FS()[k].c}FTO.forEach(function(i){var l=fxLvl(i);if(l.k==='ok')f++});return{a:a,pc:a?Math.round(100*c/a):0,f:f}}
+function fxChips(){var s=fxStats();return chip(s.a,'respostas')+chip(s.pc+'%','acertos')+chip(s.f+'/'+FTO.length,'ferramentas firmes')}
+/* ---------- opções de escolha de ferramenta ---------- */
+function toolOpts(tool){var pool=FT[tool].look.slice(),fam=FTO.filter(function(x){return x!==tool&&pool.indexOf(x)<0&&FT[x].fam===FT[tool].fam});pool=shuffle(pool).concat(shuffle(fam));return shuffle([tool].concat(pool.slice(0,3))).map(function(x){return{id:x,t:FT[x].n,ok:x===tool}})}
+function stepTool(q,tool,why,hint){return{k:'tool',q:q,o:toolOpts(tool),tool:tool,w:why,hint:hint}}
+function stepMC(q,o,a,w){return{k:'mc',q:q,o:o.map(function(t,i){return{t:t,ok:i===a}}),w:w}}
+function contrast(st,idx){var c=st.o[idx];if(!c||c.ok||!c.id)return '';return '<p>Você marcou <b>'+FT[c.id].n+'</b>, que serve para: <i>'+esc(FT[c.id].q[0])+'</i>.</p>'}
+/* ---------- itens ---------- */
+function itTrg(i){var t=TRG[i],tool=t[1];return{key:'t:'+i,type:'trg',tool:tool,steps:[stepTool('<div class="enun">“'+esc(t[0])+'”</div><p>O que isso te manda usar?</p>',tool,'🔑 Gatilho: <b>'+esc(t[2])+'</b> → <b>'+FT[tool].n+'</b>.<br><span class="muted">'+FT[tool].f+'</span>')]}}
+function itSit(s){return{key:'s:'+s.id,type:'sit',tool:s.tool,ctx:'<div class="enun">'+mk(s.t)+'</div>',steps:[stepTool('<p>Qual ferramenta resolve?</p>',s.tool,s.w+'<br><span class="muted">'+FT[s.tool].f+'</span>',true),stepMC(s.sub.q,s.sub.o,s.sub.a,s.sub.w)]}}
+function itGui(g){var c=g.calc();return{key:'g:'+g.id,type:'gui',tool:g.tool,ctx:'<div class="enun">'+mk(g.t)+'</div>',steps:[
+  stepTool('<p>1) Qual ferramenta?</p>',g.tool,'Receita: <b>'+FT[g.tool].n+'</b>.<br><span class="muted">'+FT[g.tool].f+'</span>',true),
+  stepMC('2) '+g.s2.q,g.s2.o,g.s2.a,'<span class="muted">'+FT[g.tool].f+'</span>'),
+  {k:'num',q:'3) Faça a conta e responda'+(c.u?' ('+c.u+')':''),ans:c.v,tol:c.tol,show:c.show},
+  stepMC('4) Escolha a conclusão escrita certa:',[c.c.ok].concat(c.c.bad),0,'Escrever a conclusão em português vale ponto na dissertativa.')]}}
+function itRev(id){var f=FT[id];return{key:'r:'+id,type:'rev',tool:id,steps:[{k:'rev',tool:id,q:'<p>Quando eu uso <b>'+f.n+'</b>?</p><p class="muted sm">Pense nas palavras-chave que denunciam essa ferramenta, depois vire o cartão.</p>'}]}}
+/* ---------- montagem de sessões ---------- */
+function wpick(arr,n,keyf){var a=arr.map(function(x){return{x:x,w:fxW(keyf(x))*(0.5+Math.random())}}).sort(function(p,q){return q.w-p.w});return a.slice(0,n).map(function(o){return o.x})}
+function sepTools(L){var out=[],rest=L.slice();while(rest.length){var last=out.length?out[out.length-1].tool:null,j=-1;for(var i=0;i<rest.length;i++)if(rest[i].tool!==last){j=i;break}if(j<0)j=0;out.push(rest.splice(j,1)[0])}return out}
+function fxBuild(o){o=o||{};var tf=o.tool?function(x){return x===o.tool}:o.tools?function(x){return o.tools.indexOf(x)>=0}:function(){return true};
+  function T(i){return tf(TRG[i][1])}
+  var trg=TRG.map(function(t,i){return i}).filter(T),sit=SIT.filter(function(s){return tf(s.tool)}),gui=GUI.filter(function(g){return tf(g.tool)}),rev=FTO.filter(tf),L=[];
+  var N=o.n||12,cnt=o.type?{trg:0,sit:0,gui:0,rev:0}:{trg:Math.round(N*.42),sit:Math.round(N*.33),rev:Math.round(N*.17),gui:Math.max(1,Math.round(N*.08))};
+  if(o.type)cnt[o.type]=N;
+  wpick(trg,cnt.trg,function(i){return 't:'+i}).forEach(function(i){L.push(itTrg(i))});
+  wpick(sit,cnt.sit,function(s){return 's:'+s.id}).forEach(function(s){L.push(itSit(s))});
+  wpick(gui,cnt.gui,function(g){return 'g:'+g.id}).forEach(function(g){L.push(itGui(g))});
+  wpick(rev,cnt.rev,function(r){return 'r:'+r}).forEach(function(r){L.push(itRev(r)) });
+  return sepTools(shuffle(L))}
+function fxWeakTools(n){return FTO.slice().sort(function(a,b){var la=fxLvl(a),lb=fxLvl(b),ra={crit:0,none:1,mid:2,ok:3};return ra[la.k]-ra[lb.k]}).slice(0,n)}
+/* ---------- sessão ---------- */
+var FXS=null;
+function fxRun(list,title){if(!list.length){V.innerHTML='<div class="card"><p>Nada por aqui.</p><button class="btn" onclick="go(\'qual\')">Voltar</button></div>';return}
+  FXS={list:list,i:0,si:0,okN:0,miss:[],title:title||'Qual fórmula?',done:false,cur:true};window.scrollTo(0,0);fxShow()}
+var TYL={trg:'GATILHO',sit:'SITUAÇÃO',gui:'PASSO A PASSO',rev:'REVERSO'};
+function fxShow(){if(FXS.i>=FXS.list.length)return fxEnd();
+  var it=FXS.list[FXS.i],st=it.steps[FXS.si],tot=FXS.list.length;FXS.done=false;it.ok=it.ok!==false;
+  var h='<div class="card qc"><div class="qprog"><i id="qp" style="--p:'+(FXS.i/tot).toFixed(3)+'"></i></div><div class="qhead">'+fglyph(it.tool)+'<div class="qh"><div class="tag">'+TYL[it.type]+(/^(Rodízio|Revisão|Minhas)/.test(FXS.title)?' · '+FXS.title.toLowerCase():'')+'</div><div class="qs">'+(FXS.i+1)+'/'+tot+(it.steps.length>1?' · passo '+(FXS.si+1)+'/'+it.steps.length:'')+'</div></div></div>';
+  if(it.ctx)h+=it.ctx;
+  if(st.k==='rev'){h+=st.q+'<div id="rv"></div><div class="row"><button class="btn pen" onclick="fxFlip()">Virar e conferir</button></div>';}
+  else{h+=st.q;
+    if(st.hint&&FXS.si===0)h+='<p class="qtt muted sm">Rotina de 3 perguntas: <b>QUER</b> o quê? · <b>TEM</b> o quê (σ? s? p̂? N?) · qual <b>TABELA</b>?</p>';
+    if(st.k==='num'){h+='<input id="nin" class="num nin" inputmode="decimal" autocomplete="off" placeholder="sua resposta" onkeydown="if(event.key===\'Enter\')fxNum()"><div class="row"><button class="btn pen" onclick="fxNum()">Responder</button><button class="btn ghost" onclick="fxNS()">Não sei</button></div>'}
+    else{st._o=shuffle(st.o.map(function(_,k){return k}));st._o.forEach(function(k,j){h+='<button class="opt" data-k="'+k+'" onclick="fxPickO('+k+')"><span class="k">'+'ABCD'[j]+'</span><span>'+esc(st.o[k].t)+'</span></button>'});h+='<button class="btn ghost sm" onclick="fxNS()">Não sei</button>'}}
+  h+='<div id="fb"></div></div>';V.innerHTML=h;if(st.k==='num')setTimeout(function(){var e=$('nin');if(e)e.focus()},50)}
+function fxFlip(){var it=FXS.list[FXS.i],f=FT[it.tool];$('rv').innerHTML='<div class="rvb"><div class="tag">RESPOSTA</div><ul>'+f.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><div class="fml">'+f.f+'</div><p class="muted">⚠ '+esc(f.p)+'</p><p>🧠 '+esc(f.m)+'</p></div>';
+  V.querySelector('.row').innerHTML='<button class="btn bad" onclick="fxRate(0)">✘ Não lembrei</button><button class="btn ghost" onclick="fxRate(1)">~ Lembrei metade</button><button class="btn good" onclick="fxRate(2)">✔ Lembrei tudo</button>'}
+function fxRate(r){var it=FXS.list[FXS.i];it.ok=r===2;fxFinishStep(it.ok,true,r===2?null:'Releia os gatilhos acima e tente de novo na próxima rodada.',true)}
+function fxPickO(k){if(FXS.done)return;var it=FXS.list[FXS.i],st=it.steps[FXS.si],o=st.o[k],ok=o.ok,btns=V.querySelectorAll('.opt');
+  btns.forEach(function(b){var kk=+b.getAttribute('data-k');if(st.o[kk].ok)b.classList.add('right');else if(kk===k)b.classList.add('wrong');b.disabled=true});
+  var w=(st.w||'')+(ok?'':contrast(st,k));fxFinishStep(ok,false,w)}
+function fxNS(){if(FXS.done)return;var it=FXS.list[FXS.i],st=it.steps[FXS.si];V.querySelectorAll('.opt').forEach(function(b){var kk=+b.getAttribute('data-k');if(st.o[kk].ok)b.classList.add('right');b.disabled=true});
+  var w=(st.w||'');if(st.k==='num')w='Resposta: <b>'+fmt(st.ans,2)+'</b>.<br>'+st.show.join('<br>');fxFinishStep(false,false,w)}
+function fxNum(){if(FXS.done)return;var it=FXS.list[FXS.i],st=it.steps[FXS.si],v=pn($('nin').value);if(isNaN(v)){$('nin').focus();return}
+  var ok=Math.abs(v-st.ans)<=st.tol+1e-9;fxFinishStep(ok,false,(ok?'':'Resposta: <b>'+fmt(st.ans,2)+'</b>.<br>')+st.show.join('<br>'))}
+function fxFinishStep(ok,rev,w,skipFb){FXS.done=true;var it=FXS.list[FXS.i];if(!ok)it.ok=false;
+  var last=FXS.si>=it.steps.length-1;
+  if(!rev)addXp(ok?4:1);
+  if(last){fxRec(it.key,it.tool,it.ok);if(it.ok){FXS.okN++;addXp(6)}else FXS.miss.push(it)}
+  save();hud();
+  var fb=$('fb');var qc=V.querySelector('.qc');if(qc)qc.classList.add('rev');if(qc)qc.insertAdjacentHTML('beforeend','<span class="xpop'+(ok?'':' lo')+'">+'+(ok?4:1)+' XP</span>');
+  if(rev){V.querySelector('.row').innerHTML='';fb.innerHTML='<div class="fb'+(ok?'':' bad')+'">'+(ok?'✔ Boa! Esse já está na cabeça.':'Sem problema: ele volta mais cedo.')+(w?'<p>'+w+'</p>':'')+'</div><button class="btn pen" onclick="fxNext()">'+(last&&FXS.i>=FXS.list.length-1?'Ver resultado':'Próximo →')+'</button>';return}
+  fb.innerHTML='<div class="fb'+(ok?'':' bad')+'"><b>'+(ok?'✔ Certo!':'✘ Quase.')+'</b><p>'+(w||'')+'</p></div><button class="btn pen" onclick="fxNext()">'+(last&&FXS.i>=FXS.list.length-1?'Ver resultado':'Próximo →')+'</button>'}
+function fxNext(){var it=FXS.list[FXS.i];if(FXS.si<it.steps.length-1)FXS.si++;else{FXS.i++;FXS.si=0}fxShow();window.scrollTo(0,0)}
+function fxEnd(){FXM=FXS.miss.slice();var n=FXS.list.length,h='<div class="card hero"><h2>Rodada concluída</h2><div class="stats">'+chip(FXS.okN+'/'+n,'acertos')+chip(Math.round(100*FXS.okN/n)+'%','aproveitamento')+chip(FXS.miss.length,'para revisar')+'</div>';
+  if(FXS.miss.length){var seen={};h+='<h3>O que revisar (esses voltam primeiro)</h3>';FXS.miss.forEach(function(it){if(seen[it.tool])return;seen[it.tool]=1;var f=FT[it.tool];h+='<div class="mrow">'+fglyph(it.tool)+'<div><b>'+f.n+'</b><div class="muted sm">'+esc(f.q[0])+'</div><div class="fml sm">'+f.f+'</div></div></div>'});
+    h+='<div class="row"><button class="btn pen" onclick="fxRetry()">Refazer só o que errei</button><button class="btn ghost" onclick="go(\'qual\')">Menu</button></div>'}
+  else h+='<p>Sem erros. Faça outra rodada mais tarde para fixar (o intervalo entre rodadas é o que grava).</p><div class="row"><button class="btn pen" onclick="fxRun(fxBuild({n:12}),\'Rodízio\')">Outra rodada</button><button class="btn ghost" onclick="go(\'qual\')">Menu</button></div>';
+  V.innerHTML=h+'</div>';FXS=null}
+var FXM=[];
+function fxRetry(){var L=FXM.map(rebuild);if(!L.length)return;fxRun(sepTools(shuffle(L)),'Revisão')}
+function rebuild(it){var p=it.key.split(':'),k=p[0],id=p.slice(1).join(':');if(k==='t')return itTrg(+id);if(k==='s')return itSit(SIT.filter(function(s){return s.id===id})[0]);if(k==='g')return itGui(GUI.filter(function(g){return g.id===id})[0]);return itRev(id)}
+/* ---------- mapa de decisão ---------- */
+var TREE={
+ root:{q:'O que a questão te pede?',o:[['📏 Quantas pessoas pesquisar (tamanho n)','n1'],['↔ Um intervalo (±), estimar ou margem de erro','ic1'],['⚖ Decidir se uma afirmação é verdadeira (teste, α, valor p)','th1'],['🎲 Chance de ser sorteado, peso ou efeito do plano','am1'],['🧮 Média geral e quantos de cada grupo (estratos)','#est']]},
+ n1:{q:'O que você quer estimar?',o:[['Uma proporção (porcentagem)','#np'],['Uma média (tempo, renda, peso…)','#nm']]},
+ ic1:{q:'O intervalo (ou a margem) é de quê?',o:[['Uma proporção (porcentagem)','icp1'],['Uma média','icm1'],['Variância ou desvio padrão','#icv']]},
+ icp1:{q:'A questão dá N pequeno e fala em AAS sem reposição (n/N ≥ 5%)?',o:[['Não: população grande ou N não importa','#icp'],['Sim: dá N, fator de correção, limite B','#aasB']]},
+ icm1:{q:'O desvio padrão da POPULAÇÃO (σ) foi entregue como conhecido?',o:[['Sim, σ conhecido','#icmz'],['Não, só o s calculado na amostra','#icmt']]},
+ th1:{q:'A afirmação a testar fala de quê?',o:[['Uma média','thm1'],['Uma proporção (porcentagem)','#thp'],['Variância ou desvio padrão','#thv']]},
+ thm1:{q:'O desvio padrão da POPULAÇÃO (σ) foi entregue como conhecido?',o:[['Sim, σ conhecido','#thmz'],['Não, só o s da amostra','#thmt']]},
+ am1:{q:'Sobre o sorteio, a questão pergunta…',o:[['Chance de um elemento entrar (AAS, sem grupos)','#pi'],['Chance e peso, com sorteio de grupos e depois dentro deles','#cong'],['Efeito do plano, tamanho efetivo, ρ','#deff'],['Quantos de cada grupo e média geral','#est']]}
+};
+var TR={path:[]};
+function trNode(){return TREE[TR.path.length?TR.path[TR.path.length-1]:'root']}
+function trGo(n){if(n.charAt(0)==='#'){go('qual','tool:'+n.slice(1));return}TR.path.push(n);vQual('map')}
+function trBack(){TR.path.pop();vQual('map')}
+function trReset(){TR.path=[];vQual('map')}
+function vMap(){var n=trNode(),h='<div class="card"><div class="meta"><span>MAPA DE DECISÃO</span><button class="btn ghost sm" onclick="go(\'qual\')">← menu</button></div><p class="muted sm">Responda uma pergunta por vez. No fim aparece a ferramenta, a fórmula e a pegadinha. Use este mapa até ele ficar automático na sua cabeça.</p>';
+  h+='<div class="crumbs">'+TR.path.map(function(p){return '<span>'+esc(TREE[p].q.slice(0,28))+'…</span>'}).join('')+'</div><h2 class="tq">'+esc(n.q)+'</h2><div class="topts">';
+  n.o.forEach(function(o){h+='<button class="topt" onclick="trGo(\''+o[1]+'\')"><span>'+esc(o[0])+'</span><i>›</i></button>'});
+  h+='</div><div class="row">'+(TR.path.length?'<button class="btn ghost sm" onclick="trBack()">← voltar</button><button class="btn ghost sm" onclick="trReset()">recomeçar</button>':'')+'</div></div>';V.innerHTML=h}
+/* ---------- receita de uma ferramenta ---------- */
+function vTool(id){var f=FT[id],l=fxLvl(id),g=GUI.filter(function(x){return x.tool===id})[0],h='<div class="card rec"><div class="meta"><span>FERRAMENTA</span><button class="btn ghost sm" onclick="vQual(TR.path.length?\'map\':undefined)">← voltar</button></div>';
+  h+='<div class="lhead">'+fglyph(id,'lg')+'<div><h2>'+f.n+'</h2><span class="pill" style="color:'+l.c+'">'+l.n+'</span></div></div>';
+  h+='<div class="fml big">'+f.f+'</div><h3>Quando usar (palavras-chave)</h3><ul class="gl">'+f.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  h+='<h3>Passo a passo</h3><ol class="gl">'+f.st.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>';
+  h+='<div class="callout warn"><b>⚠ Pegadinha:</b> '+esc(f.p)+'</div><div class="callout"><b>🧠 Truque:</b> '+esc(f.m)+'</div>';
+  if(g){var c=g.calc();h+='<h3>Exemplo resolvido</h3><div class="enun">'+mk(g.t)+'</div><div class="sol">'+c.show.map(function(x){return '<div>'+esc(x)+'</div>'}).join('')+'<div class="concl">✔ '+esc(c.c.ok)+'</div></div>'}
+  var sim=f.look.map(function(x){return '<li><b>'+FT[x].n+'</b>: '+esc(FT[x].q[0])+'</li>'}).join('');
+  h+='<h3>Não confunda com…</h3><ul class="gl">'+sim+'</ul>';
+  h+='<div class="row"><button class="btn pen" onclick="fxRun(fxBuild({tool:\''+id+'\',n:8}),\''+esc(f.s)+'\')">Treinar esta ferramenta</button><button class="btn ghost" onclick="go(\'lab\',\''+f.lab+'\')">Abrir o laboratório</button></div></div>';V.innerHTML=h}
+/* ---------- lista de gatilhos ---------- */
+function vGat(){var h='<div class="card"><div class="meta"><span>GATILHOS</span><button class="btn ghost sm" onclick="go(\'qual\')">← menu</button></div><p class="muted sm">“Se a questão diz… então eu uso…”. Leia uma vez, depois treine: o cérebro grava mais quando você tenta lembrar do que quando só relê.</p><div class="row"><button class="btn pen" onclick="fxRun(fxBuild({type:\'trg\',n:12}),\'Gatilhos\')">Treinar gatilhos (12)</button></div></div>';
+  ['n','am','ic','th'].forEach(function(fm){h+='<div class="sec">'+FAM[fm][0]+' '+FAM[fm][1]+'</div>';FTO.filter(function(i){return FT[i].fam===fm}).forEach(function(i){var f=FT[i];h+='<div class="card gt" onclick="go(\'qual\',\'tool:'+i+'\')"><div class="gtn">'+f.n+'<span class="fml sm">'+f.s+'</span></div><ul class="gl">'+f.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'})});V.innerHTML=h}
+/* ---------- truques de memória ---------- */
+function vTips(){var h='<div class="card"><div class="meta"><span>TRUQUES DE MEMÓRIA</span><button class="btn ghost sm" onclick="go(\'qual\')">← menu</button></div>';
+  h+='<h3>Os 4 símbolos que decidem quase tudo (IC e teste)</h3><div class="tipg4"><div><b>%</b><span>proporção</span><em>→ z</em></div><div><b>σ²</b><span>variância / desvio padrão</span><em>→ χ²</em></div><div><b>x̄ com σ</b><span>σ entregue pelo enunciado</span><em>→ z</em></div><div><b>x̄ sem σ</b><span>só o s da amostra</span><em>→ t</em></div></div>';
+  h+='<h3>A rotina de 3 perguntas (QUER · TEM · TABELA)</h3><ol class="gl"><li><b>QUER</b>: o que a questão pede? (n, intervalo, teste, peso)</li><li><b>TEM</b>: o que ela entrega? σ ou só s? p̂ ou N? Quantos estágios?</li><li><b>TABELA</b>: em qual tabela eu entro? (z, t com n−1, χ² com n−1)</li></ol>';
+  h+='<h3>Hipóteses sem erro</h3><ul class="gl"><li>A igualdade (=, ≤, ≥) vai <b>sempre em H0</b>.</li><li>“No máximo” → H0: ≤ e Ha: &gt;. “Pelo menos” → H0: ≥ e Ha: &lt;. “Diferente/mudou” → Ha: ≠ (bilateral, valor p = 2 × cauda).</li><li>p ≤ α → rejeita H0. Escreva a conclusão em português, sempre.</li></ul>';
+  h+='<h3>Arredondar</h3><ul class="gl"><li>n (quantas pessoas): <b>sempre para cima</b>.</li><li>n efetivo (deff): <b>para baixo</b>.</li><li>n_h por estrato: arredonda e confere se soma n.</li></ul>';
+  h+='<h3>Como estudar isto (o que a ciência da memória recomenda)</h3><ul class="gl"><li><b>Misturar</b> os tipos de questão (intercalação): obriga a ESCOLHER a fórmula, que é exatamente a dificuldade da prova. Por isso o Rodízio embaralha tudo.</li><li><b>Tentar lembrar antes de ver</b> (recuperação ativa): cada gatilho e cartão “reverso” pede para você puxar da cabeça primeiro.</li><li><b>Espaçar</b>: o que você erra volta mais cedo; o que acerta, mais tarde. Faça 2 ou 3 rodadas curtas no dia, em vez de uma longa.</li><li><b>Exemplo resolvido, depois sozinho</b>: veja a receita completa, depois refaça com lacunas e por fim sem ajuda (Passo a passo).</li></ul></div>';
+  h+='<div class="sec">Um truque para cada ferramenta</div>';FTO.forEach(function(i){var f=FT[i];h+='<div class="card gt" onclick="go(\'qual\',\'tool:'+i+'\')"><div class="gtn">'+f.n+'</div><p class="mn">🧠 '+esc(f.m)+'</p></div>'});V.innerHTML=h}
+/* ---------- hub ---------- */
+function vQual(a){
+  if(a==='map')return vMap();if(a==='gat')return vGat();if(a==='tips')return vTips();
+  if(typeof a==='string'&&a.indexOf('tool:')===0)return vTool(a.slice(5));
+  if(a==='trg')return fxRun(fxBuild({type:'trg',n:12}),'Gatilhos');if(a==='sit')return fxRun(fxBuild({type:'sit',n:8}),'Situações');
+  if(a==='gui')return fxRun(fxBuild({type:'gui',n:4}),'Passo a passo');if(a==='rev')return fxRun(fxBuild({type:'rev',n:8}),'Reverso');
+  if(a==='weak')return fxRun(fxBuild({tools:fxWeakTools(5),n:12}),'Minhas fracas');
+  var h='<div class="card hero"><div class="tag">// RODÍZIO RECOMENDADO</div><h2>12 itens misturados, ~15 min</h2><p>Gatilhos, situações, cartões reversos e uma conta guiada, tudo embaralhado. O que você erra volta mais cedo. Faça 2 ou 3 rodadas por dia.</p><div class="row"><button class="btn pen xl" onclick="fxRun(fxBuild({n:12}),\'Rodízio\')">Começar o rodízio</button><button class="btn ghost" onclick="vQual(\'weak\')">Só as minhas mais fracas</button></div></div>';
+  h+='<div class="sec">Escolha um método</div><div class="worlds">';
+  [['🧭','Mapa de decisão','Responda perguntas e chegue na ferramenta certa.','map'],['🔑','Gatilhos','Se a questão diz X, use Y. Leia e treine.','gat'],['🎯','Situações','Enunciados completos: qual ferramenta? e o detalhe.','sit'],['📝','Passo a passo','Escolha, monte, calcule e conclua, como na dissertativa.','gui'],['🃏','Reverso','Dado o nome, lembre quando usar (recuperação ativa).','rev'],['🧠','Truques de memória','Regras curtas e como estudar isso.','tips']].forEach(function(m){h+='<div class="world" onclick="go(\'qual\',\''+m[3]+'\')"><div class="trw"><span class="glyph sm">'+m[0]+'</span><div class="tx"><div class="tn">'+m[1]+'</div><div class="tl">'+m[2]+'</div></div></div></div>'});
+  h+='</div><div class="sec">Suas 15 ferramentas</div><div class="worlds">';
+  FTO.forEach(function(i){var f=FT[i],l=fxLvl(i);h+='<div class="world" onclick="go(\'qual\',\'tool:'+i+'\')"><div class="trw">'+fglyph(i)+'<div class="tx"><div class="tn">'+f.n+'</div>'+bar({tested:l.tested,m:l.m})+'<div class="tl" style="color:'+l.c+'">'+l.n+' · <span class="fml sm">'+f.s+'</span></div></div></div></div>'});
+  V.innerHTML=h+'</div>'}
+function fxPromo(){var s=fxStats();return '<div class="card promo" onclick="go(\'qual\')"><div class="trw"><span class="glyph">⌘</span><div class="tx"><div class="tn">Qual fórmula usar?</div><div class="tl">Treino só para reconhecer a situação e escolher a ferramenta. '+(s.a?s.f+'/'+FTO.length+' ferramentas firmes.':'Comece por aqui se erra mais na escolha do que na conta.')+'</div></div><button class="btn pen sm">Abrir</button></div></div>'}
 
 </script>
 </body>
